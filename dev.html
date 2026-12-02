@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="data:," />
+    <title>Motif contact sheet (development only)</title>
+    <style>
+      body { margin: 12px; background: #222; color: #eee; font: 13px system-ui, sans-serif; }
+      #sheet { display: flex; flex-wrap: wrap; gap: 10px; }
+      figure { margin: 0; }
+      figcaption { padding: 2px 0 4px; }
+      canvas { display: block; image-rendering: pixelated; }
+      .err { color: #ff7a7a; white-space: pre-wrap; max-width: 400px; }
+    </style>
+    <script type="module" src="./src/dev.ts"></script>
+  </head>
+  <body>
+    <div id="sheet"></div>
+  </body>
+</html>

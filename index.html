@@ -3,20 +3,79 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>My Advent of AI Slop entry</title>
-    <meta name="description" content="Made for Advent of AI Slop, December 2026." />
+    <title>Regrettable Knits: the ugly Christmas sweater catalogue</title>
+    <meta
+      name="description"
+      content="Pick a creature, a costume, a slogan and a yarn. Get a very wooly, very embarrassing Christmas sweater, straight from a 1987 mail-order catalogue nobody should order from."
+    />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="My Advent of AI Slop entry" />
-    <meta property="og:description" content="Made for Advent of AI Slop, December 2026." />
+    <meta property="og:title" content="Regrettable Knits: the ugly Christmas sweater catalogue" />
+    <meta
+      property="og:description"
+      content="A dumpster rat dressed as Santa, knitted in clashing wool, with a slogan you cannot deny later. Day 2 of Advent of AI Slop."
+    />
     <meta property="og:url" content="%VITE_SITE_URL%/" />
     <meta property="og:image" content="%VITE_SITE_URL%/preview.png" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./src/style.css" />
     <script type="module" src="./src/badge.ts"></script>
     <script type="module" src="./src/main.ts"></script>
   </head>
   <body>
-    <!-- day: the day of December this was made for, 1 to 24. -->
-    <advent-badge day="1"></advent-badge>
-    <main id="app"></main>
+    <advent-badge day="2"></advent-badge>
+    <div class="page">
+      <header class="masthead">
+        <h1 class="brand">Regrettable Knits</h1>
+        <p class="strap">Mail-order knitwear, Winter 1987, page 214. No returns since 1988.</p>
+      </header>
+
+      <main class="spread">
+        <figure class="plate">
+          <canvas id="sweater" width="1400" height="1400" role="img" aria-label="The sweater"></canvas>
+          <p class="flash" aria-hidden="true"><span class="flash-only">only</span><span id="flash-price"></span></p>
+          <figcaption id="caption"></figcaption>
+        </figure>
+
+        <div class="column">
+          <div class="title">
+            <h2 id="product-name"></h2>
+            <p class="price-line"><strong id="price"></strong> <span id="was"></span></p>
+          </div>
+
+          <form class="coupon" id="order" aria-labelledby="order-title">
+            <h3 id="order-title">Order form: knit your own mistake</h3>
+            <div class="rows" id="rows"></div>
+            <div class="actions">
+              <button type="button" class="primary" id="surprise">Surprise me</button>
+              <button type="button" id="download">Download PNG</button>
+              <button type="button" id="copy-link">Copy link</button>
+            </div>
+            <p class="status" id="status" role="status"></p>
+          </form>
+
+          <p class="blurb" id="blurb"></p>
+          <p class="terms" id="terms"></p>
+        </div>
+
+        <section class="smallprint" aria-label="Care instructions and reviews">
+          <div class="care">
+            <h3>Care instructions</h3>
+            <ul id="care"></ul>
+          </div>
+          <div class="reviews">
+            <h3>What customers wrote before we closed the complaints line</h3>
+            <div id="reviews"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="colophon">
+        <p>
+          Colours are shown accurately; we are sorry. Creatures are knitted, not included. Dignity sold separately and
+          currently out of stock.
+        </p>
+      </footer>
+    </div>
   </body>
 </html>

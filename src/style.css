@@ -1,0 +1,456 @@
+/* Regrettable Knits: a 1987 mail-order catalogue page. Process inks on cheap paper, slightly out of register. */
+:root {
+  --paper: #f0ebdb;
+  --paper-deep: #e4dcc6;
+  --ink: #1d1b22;
+  --magenta: #c8106a;
+  --teal: #00696f;
+  --yellow: #ffd21f;
+  --backdrop: #aaa39b;
+  --display: 'Cooper Black', 'Cooper Std', 'Rockwell Extra Bold', Rockwell, 'Roboto Slab', Georgia, serif;
+  --body: 'Gill Sans', 'Gill Sans MT', 'Trebuchet MS', 'Segoe UI', Helvetica, Arial, sans-serif;
+  --narrow: 'Futura Condensed', 'Arial Narrow', 'Avenir Next Condensed', 'Roboto Condensed', 'Helvetica Neue', Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 1rem/1.5 var(--body);
+  /* Gill Sans kerns the space after a full stop to almost nothing. */
+  font-kerning: none;
+  /* Halftone screen of the paper stock. */
+  background:
+    radial-gradient(circle at 1px 1px, rgb(29 27 34 / 0.07) 0.8px, transparent 1.2px) 0 0 / 5px 5px,
+    var(--paper);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+figure,
+blockquote {
+  margin: 0;
+  padding: 0;
+}
+
+.page {
+  max-width: 82rem;
+  margin: 0 auto;
+  padding: 0 clamp(0.9rem, 3vw, 2.5rem) 2rem;
+}
+
+/* Masthead. The right end stays empty: the Advent badge is fixed in that corner. */
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 1.25rem;
+  padding: 2.4rem 0 0.7rem;
+  border-bottom: 0.3rem double var(--ink);
+}
+
+.brand {
+  font: italic 700 clamp(2rem, 6.2vw, 3.6rem) / 0.95 var(--display);
+  letter-spacing: -0.02em;
+  color: var(--magenta);
+  /* Cyan plate printed a hair off. */
+  text-shadow: 0.045em 0.035em 0 var(--yellow), -0.02em -0.015em 0 rgb(0 105 111 / 0.55);
+}
+
+.strap {
+  font: 700 0.95rem/1.3 var(--narrow);
+  letter-spacing: 0.02em;
+}
+
+.spread {
+  display: grid;
+  gap: 1.5rem clamp(1.25rem, 3vw, 2.75rem);
+  padding-top: 1.25rem;
+}
+
+/* The plate: a studio photograph pasted onto the page. */
+.plate {
+  position: relative;
+  container-type: inline-size;
+  justify-self: center;
+  width: 100%;
+  max-width: 44rem;
+}
+
+.plate canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border: 0.5rem solid #fff;
+  outline: 1px solid rgb(29 27 34 / 0.35);
+  background:
+    radial-gradient(ellipse 75% 60% at 50% 42%, rgb(255 255 255 / 0.55), transparent 70%),
+    linear-gradient(175deg, #c9c3ba, var(--backdrop) 55%, #857e78);
+  box-shadow: 0.35rem 0.45rem 0 rgb(29 27 34 / 0.18);
+}
+
+.plate figcaption {
+  margin-top: 0.6rem;
+  font: italic 0.85rem/1.3 var(--body);
+}
+
+/* Starburst price flash. It sits in the empty top left corner of the photograph, above the shoulder, the only
+   place the sweater never reaches (sleeves and hem run to within 3% of the other edges). Sized and placed in
+   fractions of the canvas (--c), so it clears the wool at every width: checked against the canvas alpha. */
+.flash {
+  --c: calc(100cqw - 1rem);
+  --d: min(8.6rem, var(--c) * 0.18);
+  position: absolute;
+  left: calc(0.5rem + var(--c) * 0.065 - var(--d) / 2);
+  top: calc(0.5rem + var(--c) * 0.065 - var(--d) / 2);
+  display: grid;
+  place-content: center;
+  width: var(--d);
+  aspect-ratio: 1;
+  text-align: center;
+  color: var(--ink);
+  background: var(--yellow);
+  clip-path: polygon(
+    50% 0%, 59% 12%, 71% 4%, 75% 18%, 90% 14%, 88% 29%, 100% 34%, 91% 46%, 100% 58%, 87% 63%, 91% 78%, 77% 77%,
+    73% 92%, 60% 85%, 50% 100%, 40% 85%, 27% 92%, 23% 77%, 9% 78%, 13% 63%, 0% 58%, 9% 46%, 0% 34%, 12% 29%,
+    10% 14%, 25% 18%, 29% 4%, 41% 12%
+  );
+  transform: rotate(-11deg);
+}
+
+.flash-only {
+  font: 700 calc(var(--d) * 0.14) / 1.1 var(--narrow);
+}
+
+#flash-price {
+  font: 700 calc(var(--d) * 0.185) / 1 var(--display);
+  color: var(--magenta);
+}
+
+@keyframes wobble {
+  0% { transform: rotate(-11deg) scale(1); }
+  35% { transform: rotate(7deg) scale(1.08); }
+  70% { transform: rotate(-16deg) scale(0.96); }
+  100% { transform: rotate(-11deg) scale(1); }
+}
+
+.flash.wobble {
+  animation: wobble 0.45s ease-out;
+}
+
+.column {
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+  min-width: 0;
+}
+
+#product-name {
+  font: 700 clamp(1.4rem, 2vw + 0.6rem, 2rem) / 1.1 var(--display);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.price-line {
+  margin-top: 0.45rem;
+  font-size: 1rem;
+}
+
+#price {
+  font: 700 1.35rem/1 var(--display);
+  color: var(--magenta);
+  margin-right: 0.3rem;
+}
+
+/* The order coupon: cut along the dotted line. It is shown ahead of the product name: the name runs to two,
+   three or four lines, and below it the buttons would jump on every "Surprise me"; on a phone it also keeps the
+   sweater on screen while the dropdowns are used. Nothing in the name takes focus, so tab order is unchanged. */
+.coupon {
+  order: -1;
+  position: relative;
+  padding: 1rem 1rem 0.9rem;
+  border: 2px dashed var(--ink);
+  background: rgb(255 255 255 / 0.45);
+}
+
+.coupon::before {
+  content: '\2702';
+  position: absolute;
+  top: -0.8rem;
+  left: 0.9rem;
+  padding: 0 0.3rem;
+  background: var(--paper);
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.coupon h3 {
+  font: 700 1.05rem/1.2 var(--narrow);
+  letter-spacing: 0.02em;
+  margin-bottom: 0.75rem;
+}
+
+.rows {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.55rem 0.7rem;
+}
+
+.rows > label:not(.keep) {
+  font: 700 1rem/1 var(--narrow);
+}
+
+select,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+select {
+  width: 100%;
+  min-height: 2.6rem;
+  padding: 0.35rem 2.1rem 0.35rem 0.6rem;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  appearance: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231d1b22' stroke-width='2'/%3E%3C/svg%3E")
+      right 0.7rem center / 0.75rem no-repeat,
+    #fff;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.keep {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.6rem;
+  font: 0.9rem/1 var(--body);
+  cursor: pointer;
+}
+
+.keep input {
+  appearance: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin: 0;
+  border: 2px solid var(--ink);
+  background: #fff;
+  cursor: pointer;
+}
+
+/* A ballpoint tick, as on a paper form. */
+.keep input:checked {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 11l5 5L18 2' fill='none' stroke='%231a3fb0' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E")
+      center / 115% no-repeat,
+    #fff;
+}
+
+.keep input:checked + span {
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.95rem;
+}
+
+button {
+  min-height: 2.75rem;
+  padding: 0.45rem 0.95rem;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  font: 700 1rem/1 var(--narrow);
+  letter-spacing: 0.02em;
+  box-shadow: 0.2rem 0.2rem 0 var(--ink);
+  cursor: pointer;
+}
+
+button.primary {
+  flex: 1 1 9rem;
+  background: var(--magenta);
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+button:hover {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+button:active {
+  transform: translate(0.2rem, 0.2rem);
+  box-shadow: none;
+}
+
+:focus-visible {
+  outline: 0.2rem solid var(--teal);
+  outline-offset: 0.15rem;
+}
+
+/* Stays in the layout when empty (an empty paragraph has no height), so that the live region is announced. */
+.status:empty {
+  margin-top: 0;
+}
+
+.status {
+  margin-top: 0.6rem;
+  font: italic 0.85rem/1.3 var(--body);
+  overflow-wrap: anywhere;
+}
+
+.blurb {
+  max-width: 62ch;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.blurb::first-letter {
+  font: 700 2.9em/0.8 var(--display);
+  float: left;
+  padding: 0.08em 0 0 0;
+  color: var(--teal);
+}
+
+.terms {
+  font: 700 0.9rem/1.35 var(--narrow);
+}
+
+.smallprint {
+  display: grid;
+  gap: 1.5rem clamp(1.25rem, 3vw, 2.75rem);
+  padding-top: 1.1rem;
+  border-top: 2px solid var(--ink);
+}
+
+.smallprint h3 {
+  font: 700 1.15rem/1.2 var(--display);
+  margin-bottom: 0.55rem;
+  text-wrap: balance;
+}
+
+.care ul {
+  list-style: none;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.care li {
+  padding-left: 1.7rem;
+  /* A laundry-label symbol: the crossed-out wash tub, more or less. */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2 6h16l-2 10H4z' fill='none' stroke='%231d1b22' stroke-width='1.6'/%3E%3Cpath d='M3 17L17 4M3 4l14 13' stroke='%23c8106a' stroke-width='1.8'/%3E%3C/svg%3E")
+    0 0.15rem / 1.1rem no-repeat;
+}
+
+.reviews > div {
+  display: grid;
+  gap: 1rem 1.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+
+.stars {
+  color: var(--magenta);
+  font-size: 1.1rem;
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+
+.reviews blockquote {
+  margin-top: 0.3rem;
+  font-style: italic;
+}
+
+.reviews figcaption {
+  margin-top: 0.25rem;
+  font: 700 0.9rem/1.3 var(--narrow);
+}
+
+.colophon {
+  margin-top: 1.75rem;
+  padding-top: 0.7rem;
+  border-top: 0.3rem double var(--ink);
+  font: 0.85rem/1.4 var(--body);
+}
+
+.colophon p {
+  max-width: 70ch;
+}
+
+/* Wide screens: photograph on the left, order form beside it, small print across the bottom. */
+@media (min-width: 60rem) {
+  .spread {
+    grid-template-columns: minmax(0, min(56%, calc(100vh - 11.5rem))) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .plate {
+    max-width: none;
+  }
+
+  .smallprint {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  }
+}
+
+@media (max-width: 26rem) {
+  .rows {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .rows > label:not(.keep) {
+    grid-column: 1 / -1;
+    margin-bottom: -0.3rem;
+  }
+
+  button.primary {
+    flex-basis: 100%;
+  }
+
+  .actions button:not(.primary) {
+    flex: 1 1 0;
+  }
+}
+
+/* Narrow plates: a burst of 18% would be too small to read, so it grows to 25% and moves up and right, hanging
+   over the top edge of the photograph, where the gap to the shoulder is widest. The plate makes room above. */
+@media (max-width: 34rem) {
+  .plate {
+    margin-top: 1.4rem;
+  }
+
+  .flash {
+    --d: min(6.2rem, var(--c) * 0.25);
+    left: calc(0.5rem + var(--c) * 0.13 - var(--d) / 2);
+    top: calc(0.5rem + var(--c) * 0.005 - var(--d) / 2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flash.wobble {
+    animation: none;
+  }
+
+  button:active {
+    transform: none;
+  }
+}
